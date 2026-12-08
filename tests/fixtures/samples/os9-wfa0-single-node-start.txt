@@ -1,0 +1,28 @@
+Cleaned up all resources on all nodes
+Waiting for 1 reply from the controller
+... got reply (done)
+ha2: Stopping Cluster (corosync)...
+== start ha1 only, wait_for_all: 0
+Starting Cluster...
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      1
+Quorum:           1  
+Flags:            2Node Quorate 
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 ha1 (local)
+Node List:
+  * Online: [ ha1 ]
+  * OFFLINE: [ ha2 ]
+
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha1
+    * app	(ocf:pacemaker:Dummy):	 Started ha1
+reboot of ha2 successful: delegate=ha1, client=pacemaker-controld.6870, origin=ha1, completed='2026-12-08 14:10:50.838870Z'
+1 event found

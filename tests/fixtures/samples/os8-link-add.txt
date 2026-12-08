@@ -1,0 +1,50 @@
+bash: ping: command not found
+== link add (cluster running)
+Sending updated corosync.conf to nodes...
+n82: Succeeded
+n81: Succeeded
+n81: Corosync configuration reloaded
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 172.28.0.11
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	connected
+LINK ID 1 udp
+	addr	= 172.41.0.11
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	disconnected
+== nodelist
+nodelist {
+    node {
+        ring0_addr: n81
+        name: n81
+        nodeid: 1
+        ring1_addr: 172.41.0.11
+    }
+
+    node {
+        ring0_addr: n82
+        name: n82
+        nodeid: 2
+        ring1_addr: 172.41.0.12
+    }
+}
+Node List:
+  * Online: [ n81 n82 ]
+
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 172.28.0.11
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	disconnected
+LINK ID 1 udp
+	addr	= 172.41.0.11
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	connected
+Node List:
+  * Online: [ n81 n82 ]
+

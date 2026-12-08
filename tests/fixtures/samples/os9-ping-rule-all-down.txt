@@ -1,0 +1,19 @@
+== both nodes pingd=0 with -INFINITY rule
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Stopped
+    * app	(ocf:pacemaker:Dummy):	 Stopped
+  * pcmk__group_assign: nfs_vip allocation score on ha1: 0
+  * pcmk__group_assign: nfs_vip allocation score on ha2: 0
+  * pcmk__primitive_assign: nfs_vip allocation score on ha1: -INFINITY
+  * pcmk__primitive_assign: nfs_vip allocation score on ha2: -INFINITY
+  * pcmk__group_assign: g_app allocation score on ha1: -INFINITY
+  * pcmk__group_assign: g_app allocation score on ha2: -INFINITY
+  * pcmk__group_assign: vip allocation score on ha1: -INFINITY
+  * pcmk__group_assign: vip allocation score on ha2: -INFINITY
+  * pcmk__group_assign: app allocation score on ha1: 0
+  * pcmk__group_assign: app allocation score on ha2: 0
+  * pcmk__primitive_assign: vip allocation score on ha1: -INFINITY
+  * pcmk__primitive_assign: vip allocation score on ha2: -INFINITY
+  * pcmk__primitive_assign: app allocation score on ha1: -INFINITY
+  * pcmk__primitive_assign: app allocation score on ha2: -INFINITY

@@ -1,0 +1,28 @@
+ha2: Stopping Cluster (corosync)...
+ha1: Succeeded
+ha2: Succeeded
+    wait_for_all: 1
+    two_node: 1
+Starting Cluster...
+== start ha1 only, wait_for_all: 1
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      1
+Quorum:           1 Activity blocked
+Flags:            2Node WaitForAll 
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 ha1 (local)
+  * Current DC: ha1 (version 2.1.10-3.el9_8-5693eaeee) - partition WITHOUT quorum
+Node List:
+  * Node ha2: UNCLEAN (offline)
+  * Online: [ ha1 ]
+
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Stopped
+    * app	(ocf:pacemaker:Dummy):	 Stopped

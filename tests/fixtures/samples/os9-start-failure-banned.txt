@@ -1,0 +1,14 @@
+  * web	(ocf:pacemaker:Dummy):	 Started ha2
+Migration Summary:
+  * Node: ha1 (1):
+    * web: migration-threshold=1000000 fail-count=1000000 last-failure='Tue Dec  8 14:07:05 2026'
+    * web: migration-threshold=1000000 fail-count=1000000 last-failure='Tue Dec  8 14:07:05 2026'
+
+Failed Resource Actions:
+  * web_start_0 on ha1 'error' (1): call=82, status='complete', last-rc-change='Tue Dec  8 14:07:05 2026', queued=0ms, exec=19ms
+  * web_start_0 on ha1 'error' (1): call=82, status='complete', last-rc-change='Tue Dec  8 14:07:05 2026', queued=0ms, exec=19ms
+
+Tickets:
+== failcount
+Failcounts for resource 'web'
+  ha1: INFINITY

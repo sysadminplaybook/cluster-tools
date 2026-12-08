@@ -1,0 +1,50 @@
+Warning: Creating location constraint 'cli-ban-web-on-ha2' with a score of -INFINITY for resource web on ha2.
+	This will prevent web from running on ha2 until the constraint is removed.
+	This will be the case even if ha2 is the last node in the cluster
+Cluster name: labcl
+
+WARNINGS:
+Following resources have been moved and their move constraints are still in place: 'web'
+Run 'pcs constraint location' or 'pcs resource clear <resource id>' to view or remove the constraints, respectively
+
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: ha1 (version 2.1.10-3.el9_8-5693eaeee) - partition with quorum
+  * Last updated: Tue Dec  8 14:08:29 2026 on ha1
+  * Last change:  Tue Dec  8 14:08:13 2026 by root via root on ha1
+  * 2 nodes configured
+  * 12 resource instances configured (5 DISABLED)
+
+Node List:
+  * Online: [ ha1 ha2 ]
+
+Full List of Resources:
+  * fence_ha1	(stonith:fence_ipmilan):	 Started ha2
+  * fence_ha2	(stonith:fence_ipmilan):	 Started ha1
+  * Clone Set: ping-clone [ping]:
+    * Started: [ ha1 ha2 ]
+  * Resource Group: g_nfs (disabled):
+    * nfs_fs	(ocf:heartbeat:Filesystem):	 Stopped (disabled)
+    * nfs_daemon	(ocf:heartbeat:nfsserver):	 Stopped (disabled)
+    * nfs_export	(ocf:heartbeat:exportfs):	 Stopped (disabled)
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+    * nfs_notify	(ocf:heartbeat:nfsnotify):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha1
+    * app	(ocf:pacemaker:Dummy):	 Started ha1
+  * web	(ocf:pacemaker:Dummy):	 Stopped
+
+Failed Resource Actions:
+  * web start on ha1 returned 'error' at Tue Dec  8 14:08:14 2026 after 19ms
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+== crm_simulate
+    * web	(ocf:pacemaker:Dummy):	 Stopped
+  * pcmk__primitive_assign: web allocation score on ha1: -INFINITY
+  * pcmk__primitive_assign: web allocation score on ha2: -INFINITY
+== constraints
+  resource 'web' prefers node 'ha1' with score 100
+  Started resource 'web' avoids node 'ha2' with score INFINITY

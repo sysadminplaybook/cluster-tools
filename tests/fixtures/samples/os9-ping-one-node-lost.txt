@@ -1,0 +1,11 @@
+== ha1 lost the ping target
+Node Attributes:
+  * Node: ha1:
+    * pingd                           	: 0         	: Connectivity is lost
+    * site                            	: A         
+  * Node: ha2:
+    * pingd                           	: 1000      
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha2
+    * app	(ocf:pacemaker:Dummy):	 Started ha2
