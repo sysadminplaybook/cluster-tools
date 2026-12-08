@@ -1,0 +1,56 @@
+Cluster name: labcl
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: ha1 (1) (version 2.1.10-3.el9_8-5693eaeee) - partition with quorum
+  * Last updated: Tue Dec  8 13:32:44 2026 on ha1
+  * Last change:  Tue Dec  8 13:29:19 2026 by root via root on ha1
+  * 2 nodes configured
+  * 11 resource instances configured (5 DISABLED)
+
+Node List:
+  * Node ha1 (1): online, feature set 3.19.6
+  * Node ha2 (2): online, feature set 3.19.6
+
+Full List of Resources:
+  * fence_ha1	(stonith:fence_ipmilan):	 Started ha2
+  * fence_ha2	(stonith:fence_ipmilan):	 Started ha1
+  * Clone Set: ping-clone [ping]:
+    * ping	(ocf:pacemaker:ping):	 Started ha2
+    * ping	(ocf:pacemaker:ping):	 Started ha1
+  * Resource Group: g_nfs (disabled):
+    * nfs_fs	(ocf:heartbeat:Filesystem):	 Stopped (disabled)
+    * nfs_daemon	(ocf:heartbeat:nfsserver):	 Stopped (disabled)
+    * nfs_export	(ocf:heartbeat:exportfs):	 Stopped (disabled)
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+    * nfs_notify	(ocf:heartbeat:nfsnotify):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha1
+    * app	(ocf:pacemaker:Dummy):	 Started ha1
+
+Node Attributes:
+  * Node: ha1 (1):
+    * pingd                           	: 0         	: Connectivity is lost
+    * site                            	: A         
+  * Node: ha2 (2):
+    * pingd                           	: 0         	: Connectivity is lost
+
+Migration Summary:
+  * Node: ha1 (1):
+    * fence_ha2: migration-threshold=1000000 fail-count=1 last-failure='Tue Dec  8 13:31:15 2026'
+
+Failed Resource Actions:
+  * fence_ha2_monitor_60000 on ha1 'error' (1): call=73, status='Timed Out', exitreason='Fence agent did not complete within 20s', last-rc-change='Tue Dec  8 13:30:09 2026', queued=0ms, exec=49401ms
+
+Fencing History:
+  * reboot of ha2 successful: delegate=ha1, client=pacemaker-controld.73, origin=ha1, completed='2026-12-08 13:32:01.258489Z'
+
+Tickets:
+
+PCSD Status:
+  ha1: Online
+  ha2: Online
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

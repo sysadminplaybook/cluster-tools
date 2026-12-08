@@ -1,0 +1,36 @@
+Cluster name: labcl
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: ha1 (version 2.1.10-3.el9_8-5693eaeee) - partition with quorum
+  * Last updated: Tue Dec  8 13:29:05 2026 on ha1
+  * Last change:  Tue Dec  8 13:28:56 2026 by root via root on ha1
+  * 2 nodes configured
+  * 11 resource instances configured (5 DISABLED)
+
+              *** Resource management is DISABLED ***
+  The cluster will not attempt to start, stop or recover services
+
+Node List:
+  * Node ha2: standby
+  * Online: [ ha1 ]
+
+Full List of Resources:
+  * fence_ha1	(stonith:fence_ipmilan):	 Stopped (maintenance)
+  * fence_ha2	(stonith:fence_ipmilan):	 Started ha1 (maintenance)
+  * Clone Set: ping-clone [ping] (maintenance):
+    * ping	(ocf:pacemaker:ping):	 Started ha1 (maintenance)
+    * Stopped: [ ha2 ]
+  * Resource Group: g_nfs (disabled, maintenance):
+    * nfs_fs	(ocf:heartbeat:Filesystem):	 Stopped (disabled, maintenance)
+    * nfs_daemon	(ocf:heartbeat:nfsserver):	 Stopped (disabled, maintenance)
+    * nfs_export	(ocf:heartbeat:exportfs):	 Stopped (disabled, maintenance)
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled, maintenance)
+    * nfs_notify	(ocf:heartbeat:nfsnotify):	 Stopped (disabled, maintenance)
+  * Resource Group: g_app (maintenance):
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha1 (maintenance)
+    * app	(ocf:pacemaker:Dummy):	 Started ha1 (maintenance)
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

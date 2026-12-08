@@ -1,0 +1,23 @@
+Cluster name: c8
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: n81 (version 2.1.7-5.6.el8_10-0f7f88312) - partition with quorum
+  * Last updated: Tue Dec  8 13:38:50 2026 on n81
+  * Last change:  Thu Dec  3 14:31:59 2026 by hacluster via hacluster on n81
+  * 2 nodes configured
+  * 4 resource instances configured
+
+Node List:
+  * Online: [ n81 n82 ]
+
+Full List of Resources:
+  * fence_n81	(stonith:fence_ipmilan):	 Starting n82
+  * fence_n82	(stonith:fence_ipmilan):	 Starting n81
+  * Resource Group: g_app:
+    * vip	(ocf::heartbeat:IPaddr2):	 Started n81
+    * app	(ocf::heartbeat:Dummy):	 Started n81
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

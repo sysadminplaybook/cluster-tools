@@ -1,0 +1,55 @@
+Cluster name: lab9
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: a91 (1) (version 3.0.3-1.el10-b3751fb) - partition with quorum
+  * Last updated: Tue Dec  8 13:37:44 2026 on a91
+  * Last change:  Thu Dec  3 14:31:59 2026 by root via cibadmin on a92
+  * 2 nodes configured
+  * 6 resource instances configured
+
+Node List:
+  * Node a91 (1): online, feature set 3.20.5
+  * Node a92 (2): online, feature set 3.20.5
+
+Full List of Resources:
+  * fence_a91	(stonith:fence_ipmilan):	 Stopped
+  * fence_a92	(stonith:fence_ipmilan):	 Stopped
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started a91
+    * app	(ocf:pacemaker:Dummy):	 Started a91
+  * Clone Set: web-clone [web] (promotable):
+    * web	(ocf:pacemaker:Stateful):	 Promoted a92
+    * web	(ocf:pacemaker:Stateful):	 Unpromoted a91
+
+Node Attributes:
+  * Node: a91 (1):
+    * master-web                      	: 5         
+  * Node: a92 (2):
+    * master-web                      	: 10        
+
+Migration Summary:
+  * Node: a92 (2):
+    * fence_a91: migration-threshold=1000000 fail-count=1000000 last-failure='Tue Dec  8 13:37:01 2026'
+    * fence_a92: migration-threshold=1000000 fail-count=1000000 last-failure='Tue Dec  8 13:37:22 2026'
+  * Node: a91 (1):
+    * app: migration-threshold=1000000 fail-count=1 last-failure='Tue Dec  8 13:37:33 2026'
+    * fence_a91: migration-threshold=1000000 fail-count=1000000 last-failure='Tue Dec  8 13:36:40 2026'
+    * fence_a92: migration-threshold=1000000 fail-count=1000000 last-failure='Tue Dec  8 13:37:01 2026'
+
+Failed Resource Actions:
+  * fence_a91_start_0 on a92 'Error occurred' (1): call=25, status='Done', last-rc-change='Tue Dec  8 13:36:40 2026', queued=0ms, exec=21270ms
+  * fence_a92_start_0 on a92 'Error occurred' (1): call=28, status='Timed out', exitreason='Fence agent did not complete within 10s', last-rc-change='Tue Dec  8 13:37:01 2026', queued=0ms, exec=20903ms
+  * app_asyncmon_0 on a91 'Error occurred' (1): call=33, status='Done', exitreason='Simulated failure', last-rc-change='Tue Dec  8 13:37:33 2026', queued=0ms, exec=0ms
+  * fence_a91_start_0 on a91 'Error occurred' (1): call=24, status='Done', last-rc-change='Tue Dec  8 13:36:19 2026', queued=0ms, exec=21267ms
+  * fence_a92_start_0 on a91 'Error occurred' (1): call=27, status='Done', last-rc-change='Tue Dec  8 13:36:40 2026', queued=0ms, exec=21266ms
+
+Tickets:
+
+PCSD Status:
+  a91: Online
+  a92: Online
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

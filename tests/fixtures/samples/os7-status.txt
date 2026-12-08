@@ -1,0 +1,29 @@
+Cluster name: c7
+Stack: corosync
+Current DC: n71 (version 1.1.23-1.el7_9.1-9acf116022) - partition with quorum
+Last updated: Tue Dec  8 13:42:11 2026
+Last change: Thu Dec  3 13:46:46 2026 by root via cibadmin on n71
+
+2 nodes configured
+4 resource instances configured
+
+Online: [ n71 n72 ]
+
+Full list of resources:
+
+ fence_n71	(stonith:fence_ipmilan):	Stopped
+ fence_n72	(stonith:fence_ipmilan):	Stopped
+ Resource Group: g_app
+     vip	(ocf::heartbeat:IPaddr2):	Started n71
+     app	(ocf::heartbeat:Dummy):	Started n71
+
+Failed Resource Actions:
+* fence_n72_start_0 on n71 'unknown error' (1): call=18, status=Timed Out, exitreason='',
+    last-rc-change='Tue Dec  8 13:41:38 2026', queued=0ms, exec=20075ms
+* fence_n71_start_0 on n72 'unknown error' (1): call=18, status=Timed Out, exitreason='',
+    last-rc-change='Tue Dec  8 13:41:38 2026', queued=0ms, exec=20069ms
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: inactive/enabled

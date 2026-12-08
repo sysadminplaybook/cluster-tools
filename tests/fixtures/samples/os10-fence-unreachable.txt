@@ -1,0 +1,32 @@
+Cluster name: lab9
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: a91 (version 3.0.3-1.el10-b3751fb) - partition with quorum
+  * Last updated: Tue Dec  8 13:37:27 2026 on a91
+  * Last change:  Thu Dec  3 14:31:59 2026 by root via cibadmin on a92
+  * 2 nodes configured
+  * 6 resource instances configured
+
+Node List:
+  * Online: [ a91 a92 ]
+
+Full List of Resources:
+  * fence_a91	(stonith:fence_ipmilan):	 Stopped
+  * fence_a92	(stonith:fence_ipmilan):	 Stopped
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started a91
+    * app	(ocf:pacemaker:Dummy):	 Started a91
+  * Clone Set: web-clone [web] (promotable):
+    * Promoted: [ a92 ]
+    * Unpromoted: [ a91 ]
+
+Failed Resource Actions:
+  * fence_a91 start on a92 returned 'Error occurred' at Tue Dec  8 13:36:40 2026 after 21.270s
+  * fence_a92 start on a92 could not be executed (Timed out: Fence agent did not complete within 10s) at Tue Dec  8 13:37:01 2026 after 20.903s
+  * fence_a91 start on a91 returned 'Error occurred' at Tue Dec  8 13:36:19 2026 after 21.267s
+  * fence_a92 start on a91 returned 'Error occurred' at Tue Dec  8 13:36:40 2026 after 21.266s
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

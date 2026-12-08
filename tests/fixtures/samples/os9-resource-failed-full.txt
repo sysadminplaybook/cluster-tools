@@ -1,0 +1,53 @@
+Cluster name: labcl
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: ha1 (1) (version 2.1.10-3.el9_8-5693eaeee) - partition with quorum
+  * Last updated: Tue Dec  8 13:28:47 2026 on ha1
+  * Last change:  Tue Dec  8 13:28:04 2026 by hacluster via hacluster on ha2
+  * 2 nodes configured
+  * 11 resource instances configured (5 DISABLED)
+
+Node List:
+  * Node ha1 (1): online, feature set 3.19.6
+  * Node ha2 (2): online, feature set 3.19.6
+
+Full List of Resources:
+  * fence_ha1	(stonith:fence_ipmilan):	 Started ha2
+  * fence_ha2	(stonith:fence_ipmilan):	 Started ha1
+  * Clone Set: ping-clone [ping]:
+    * ping	(ocf:pacemaker:ping):	 Started ha2
+    * ping	(ocf:pacemaker:ping):	 Started ha1
+  * Resource Group: g_nfs (disabled):
+    * nfs_fs	(ocf:heartbeat:Filesystem):	 Stopped (disabled)
+    * nfs_daemon	(ocf:heartbeat:nfsserver):	 Stopped (disabled)
+    * nfs_export	(ocf:heartbeat:exportfs):	 Stopped (disabled)
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+    * nfs_notify	(ocf:heartbeat:nfsnotify):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha1
+    * app	(ocf:pacemaker:Dummy):	 Started ha1
+
+Node Attributes:
+  * Node: ha1 (1):
+    * pingd                           	: 0         	: Connectivity is lost
+    * site                            	: A         
+  * Node: ha2 (2):
+    * pingd                           	: 0         	: Connectivity is lost
+
+Migration Summary:
+  * Node: ha1 (1):
+    * app: migration-threshold=1000000 fail-count=1 last-failure='Tue Dec  8 13:28:37 2026'
+
+Failed Resource Actions:
+  * app_asyncmon_0 on ha1 'error' (1): call=49, status='complete', exitreason='Simulated failure', last-rc-change='Tue Dec  8 13:28:37 2026', queued=0ms, exec=0ms
+
+Tickets:
+
+PCSD Status:
+  ha1: Online
+  ha2: Online
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

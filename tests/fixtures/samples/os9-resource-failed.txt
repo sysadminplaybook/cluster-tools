@@ -1,0 +1,34 @@
+Cluster name: labcl
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: ha1 (version 2.1.10-3.el9_8-5693eaeee) - partition with quorum
+  * Last updated: Tue Dec  8 13:28:49 2026 on ha1
+  * Last change:  Tue Dec  8 13:28:04 2026 by hacluster via hacluster on ha2
+  * 2 nodes configured
+  * 11 resource instances configured (5 DISABLED)
+
+Node List:
+  * Online: [ ha1 ha2 ]
+
+Full List of Resources:
+  * fence_ha1	(stonith:fence_ipmilan):	 Started ha2
+  * fence_ha2	(stonith:fence_ipmilan):	 Started ha1
+  * Clone Set: ping-clone [ping]:
+    * Started: [ ha1 ha2 ]
+  * Resource Group: g_nfs (disabled):
+    * nfs_fs	(ocf:heartbeat:Filesystem):	 Stopped (disabled)
+    * nfs_daemon	(ocf:heartbeat:nfsserver):	 Stopped (disabled)
+    * nfs_export	(ocf:heartbeat:exportfs):	 Stopped (disabled)
+    * nfs_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+    * nfs_notify	(ocf:heartbeat:nfsnotify):	 Stopped (disabled)
+  * Resource Group: g_app:
+    * vip	(ocf:heartbeat:IPaddr2):	 Started ha1
+    * app	(ocf:pacemaker:Dummy):	 Started ha1
+
+Failed Resource Actions:
+  * app asyncmon on ha1 returned 'error' (Simulated failure) at Tue Dec  8 13:28:37 2026
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
