@@ -324,7 +324,7 @@
       if (isInfinity(fc.count)) {
         out.push(finding("warning", "fail-count", fc.resource + " is banned from " + fc.node + " (fail-count=INFINITY)",
           "A start failure sets the fail-count to INFINITY by default (start-failure-is-fatal=true). The resource will not run on this node again until the fail-count is cleared.",
-          ["pcs resource failcount show " + fc.resource, "pcs resource cleanup " + fc.resource + " node=" + fc.node]));
+          ["pcs resource failcount show " + fc.resource, "pcs resource cleanup " + fc.resource + " node=" + fc.node + "   # RHEL 7: --node " + fc.node]));
       }
     });
 
